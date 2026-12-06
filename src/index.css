@@ -517,6 +517,26 @@ select {
   background: var(--danger);
 }
 
+/* 「今やる」の画面：やる順の番号と、締切までの残り時間 */
+.task-item__rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.task-item__remaining {
+  font-weight: 600;
+  color: var(--text);
+}
+
 .task-item--today .task-item__badge {
   background: var(--today-text);
 }
@@ -672,6 +692,22 @@ select {
 }
 
 .summary-group__heading--startToday {
+  color: var(--start-text);
+}
+
+/* 「今やる」の画面の見出し */
+.do-now__count,
+.do-now__note {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-sub);
+}
+
+.do-now__heading--urgent {
+  color: var(--danger);
+}
+
+.do-now__heading--hurry {
   color: var(--start-text);
 }
 

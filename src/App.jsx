@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { DoNowView } from './components/DoNowView.jsx'
 import { HomeView } from './components/HomeView.jsx'
 import { ImportView } from './components/ImportView.jsx'
 import { ListView } from './components/ListView.jsx'
@@ -39,8 +40,8 @@ function App() {
   } = useTasks()
   const now = useNow()
 
-  // 今見ている画面（'home'／'list'／'timeline'／'import'）。開いたときはホームから
-  const [view, setView] = useState('home')
+  // 今見ている画面（'doNow'／'home'／'list'／'timeline'／'import'）。開いたときは「今やる」から
+  const [view, setView] = useState('doNow')
 
   // モーダルが開いているか、と、編集中の課題（追加のときは null）
   const [isFormOpen, setIsFormOpen] = useState(false)
@@ -186,6 +187,15 @@ function App() {
       </header>
 
       <main className="app-main">
+        {view === 'doNow' && (
+          <DoNowView
+            tasks={tasks}
+            now={now}
+            subjectColors={subjectColors}
+            onToggleDone={toggleDone}
+            onEdit={openEditForm}
+          />
+        )}
         {view === 'home' && (
           <HomeView
             tasks={tasks}

@@ -12,7 +12,18 @@ const DUE_LABELS = {
 // onResult：渡されたときだけ、期限切れの課題に「提出できた／できなかった」のボタンを出す（ホーム用）
 // missedCount：この科目の未達成の回数。1回以上なら注意を出す（ホーム用）
 // subjectColor：科目の色（タイムラインと同じ色）。左の線と、科目名の前の丸に使う
-export function TaskItem({ task, now, subjectColor, missedCount = 0, onToggleDone, onEdit, onResult }) {
+// rank・remaining：やる順の番号と「あと〇時間」（「今やる」の画面用）
+export function TaskItem({
+  task,
+  now,
+  subjectColor,
+  missedCount = 0,
+  rank,
+  remaining,
+  onToggleDone,
+  onEdit,
+  onResult,
+}) {
   const status = task.done ? 'done' : task.missed ? 'missed' : getDueStatus(task.dueAt, now)
   // 始める日時は、まだ締切前の未完了の課題にだけ出す
   const startAt = status === 'today' || status === 'later' ? getStartAt(task, now) : null
@@ -33,6 +44,7 @@ export function TaskItem({ task, now, subjectColor, missedCount = 0, onToggleDon
         />
         <button type="button" className="task-item__body" onClick={() => onEdit(task)}>
           <span className="task-item__subject">
+            {rank && <span className="task-item__rank">{rank}</span>}
             {subjectColor && <span className="tl-dot" aria-hidden="true" />}
             {task.subject}
           </span>
@@ -40,6 +52,7 @@ export function TaskItem({ task, now, subjectColor, missedCount = 0, onToggleDon
           <span className="task-item__due">
             {task.dueAt ? `締切 ${formatDateTime(task.dueAt)}` : '締切未定'}
             {DUE_LABELS[status] && <span className="task-item__badge">{DUE_LABELS[status]}</span>}
+            {remaining && <span className="task-item__remaining">{remaining}</span>}
           </span>
           {startAt && (
             <span className={`task-item__start ${startAt.isNow ? 'task-item__start--now' : ''}`}>

@@ -1,5 +1,6 @@
 // 画面の切り替えに使うタブ（画面の一番下に固定）
 const VIEWS = [
+  { value: 'doNow', label: '今やる', icon: '▶' },
   { value: 'home', label: 'ホーム', icon: '⌂' },
   { value: 'list', label: '一覧', icon: '☰' },
   { value: 'timeline', label: 'タイムライン', icon: '▤' },

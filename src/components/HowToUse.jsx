@@ -9,6 +9,7 @@ export function HowToUse() {
       <details className="import-help__item">
         <summary>画面の切り替え</summary>
         <ul>
+          <li><strong>今やる</strong>（開いたときの画面）：今手をつけられる課題を全部、やる順に番号付きで並べる。最優先（締切まで24時間以内）→ 急ぐ（始める時間を過ぎた）→ 余裕あり。上から片づけて、チェックを入れると消えます</li>
           <li><strong>ホーム</strong>：今日やること（期限切れ・今日締切・今日始める）</li>
           <li><strong>一覧</strong>：全部の課題。検索・絞り込み（未完了／完了／未達成）・並び替え</li>
           <li><strong>タイムライン</strong>：この先の締切を科目ごとに見渡す</li>
